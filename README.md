@@ -1,5 +1,6 @@
 <div align="center">
-
+  <img src="images/cover.jpg" width="220" alt="หน้าปกคัมภีร์วิสุทธิมรรค">
+</div>
 # คัมภีร์วิสุทธิมรรค
 ### พระพุทธโฆสเถระ รจนา
 
