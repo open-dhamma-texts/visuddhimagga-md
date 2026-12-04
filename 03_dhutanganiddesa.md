@@ -1,4 +1,4 @@
-<img width="1102" height="1532" alt="image" src="https://github.com/user-attachments/assets/89d4d9c0-c457-4b4f-9b8b-91e46222c2aa" /><!-- หน้า 83 -->
+<!-- หน้า 83 -->
 # ปริจเฉทที่ ๒ ธุตังคนิเทศ
 
 ## อารัมภพจนกถา
