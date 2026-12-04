@@ -153,8 +153,17 @@
 
 ### [ปริจเฉทที่ ๘ อนุสสติกัมมัฏฐานนิเทศ](09_anussatikammatthananiddesa.md)
 * [มรณานุสสติกถา](09_anussatikammatthananiddesa.md#มรณานุสสติกถา) *(หน้า ๓๙๗)*
-
-
+* [อธิบายโดยปรากฏเหมือนเพชฌฆาต](09_anussatikammatthananiddesa.md#อธิบายโดยปรากฏเหมือนเพชฌฆาต) *(หน้า ๓๙๙)*
+* [อธิบายโดยวิบัติจากสมบัติ](09_anussatikammatthananiddesa.md#อธิบายโดยวิบัติจากสมบัติ) *(หน้า ๔๐๐)*
+* [อธิบายโดยนำมาเปรียบเทียบ](09_anussatikammatthananiddesa.md#อธิบายโดยนำมาเปรียบเทียบ) *(หน้า ๔๐๑)*
+* [อธิบายโดยเป็นกายสาธารณะแก่หมู่หนอนจำนวนมาก](09_anussatikammatthananiddesa.md#อธิบายโดยเป็นกายสาธารณะแก่หมู่หนอนจำนวนมาก) *(หน้า ๔๐๕)*
+* [อธิบายโดยอายุทุพลภาพ](09_anussatikammatthananiddesa.md#อธิบายโดยอายุทุพลภาพ) *(หน้า ๔๐๖)*
+* [อธิบายโดยไม่มีเครื่องหมาย](09_anussatikammatthananiddesa.md#อธิบายโดยไม่มีเครื่องหมาย) *(หน้า ๔๐๗)*
+* [อธิบายโดยมีกำหนดระยะกาล](09_anussatikammatthananiddesa.md#อธิบายโดยมีกำหนดระยะกาล) *(หน้า ๔๐๘)*
+* [อธิบายโดยมีขณะเล็กน้อย](09_anussatikammatthananiddesa.md#อธิบายโดยมีขณะเล็กน้อย) *(หน้า ๔๐๙)*
+* [กายคตาสติกถา](09_anussatikammatthananiddesa.md#กายคตาสติกถา) *(หน้า ๔๑๑)*
+* [อานาปานสติกถา](09_anussatikammatthananiddesa.md#อานาปานสติกถา) *(หน้า ๔๔๒)*
+* [อุปสมานุสสติกถา](09_anussatikammatthananiddesa.md#อุปสมานุสสติกถา) *(หน้า ๔๗๘)*
 
 ---
 
