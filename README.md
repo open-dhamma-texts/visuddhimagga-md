@@ -70,7 +70,7 @@
 ### [ปริจเฉทที่ ๒ ธุดังคนิเทศ](03_dhutanganiddesa.md)
 * [ธุดงค์ ๑๓ ประการ](03_dhutanganiddesa.md#ธุดงค์-๑๓-ประการ) *(หน้า ๘๓)*
 * [ปังสุกูลิกังคกถา](03_dhutanganiddesa.md#pangsukulikangakatha) *(หน้า ๘๙)*
-* [เตจีวริกังคกถา](03_dhutanganiddesa.md#เตจีวริกังคกถา) *(หน้า ๙๔)*
+* [เตจีวริกังคกถา](03_dhutanganiddesa.md#tecivarikangakatha) *(หน้า ๙๔)*
 * [ปิณฑปาติกังคกถา](03_dhutanganiddesa.md#ปิณฑปาติกังคกถา) *(หน้า ๙๖)*
 * [สปทานจาริกังคกถา](03_dhutanganiddesa.md#สปทานจาริกังคกถา) *(หน้า ๑๐๐)*
 * [เอกาสนิกังคกถา](03_dhutanganiddesa.md#เอกาสนิกังคกถา) *(หน้า ๑๐๒)*
