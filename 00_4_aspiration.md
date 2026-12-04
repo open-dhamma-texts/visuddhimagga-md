@@ -1,4 +1,4 @@
-<!-- หน้า 17 -->
+<!-- หน้า [17] -->
 # คำปรารถนาของท่านพุทธโฆสเถระ
 
 *(วิสุทธิมรรค ฉบับอักษรสิงหฬ มีคาถาต่อท้ายว่า)*
@@ -20,7 +20,8 @@
 
 ---
 
-<!-- หน้า 18 -->
+<!-- หน้า [18] -->
+
 > &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;ความร้ายในโลกล้วน &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;เหลือหลาย  
 > รุมรอบรบใจกาย &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;เกลื่อนแท้  
 > สิ่งอื่นจักหักหาย &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;หาห่อน &nbsp;มีฯ  
