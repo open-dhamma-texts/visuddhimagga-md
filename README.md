@@ -70,10 +70,7 @@
 
 ### [ปริจเฉทที่ ๓ กัมมัฏฐานคหณนิเทศ](04_kammatthanagahananiddesa.md)
 * [ปัญหาในสมาธิ ๘ ข้อ](04_kammatthanagahananiddesa.md#ปัญหาในสมาธิ-๘-ข้อ) *(หน้า ๑๓๓)*
-* [ปลิโพธ ๑๐ อย่าง](04_kammatthanagahananiddesa.md#ปลิโพธ-๑๐-อย่าง) *(หน้า ๑๔๗)*
-
-<!-- หน้า [35] -->
-  
+* [ปลิโพธ ๑๐ อย่าง](04_kammatthanagahananiddesa.md#ปลิโพธ-๑๐-อย่าง) *(หน้า ๑๔๗)* <!-- หน้า [35] -->
 * [กัมมัฏฐาน ๒ อย่าง](04_kammatthanagahananiddesa.md#กัมมัฏฐาน-๒-อย่าง) *(หน้า ๑๕๙)*
 * [อาจารย์ผู้ให้กัมมัฏฐาน](04_kammatthanagahananiddesa.md#อาจารย์ผู้ให้กัมมัฏฐาน) *(หน้า ๑๖๐)*
 * [กัลยาณมิตรตัวอย่าง](04_kammatthanagahananiddesa.md#กัลยาณมิตรตัวอย่าง) *(หน้า ๑๖๒)*
