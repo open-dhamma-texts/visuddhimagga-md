@@ -50,7 +50,7 @@
 
 ### [ปริจเฉทที่ ๒ ธุตังคนิเทศ](03_dhutanganiddesa.md)
 * [ธุดงค์ ๑๓ ประการ](03_dhutanganiddesa.md#ธุดงค์-๑๓-ประการ) *(หน้า ๘๓)*
-* [ปังสุกูลิกังคกถา](03_dhutanganiddesa.md#pangsukulikangakatha) *(หน้า ๘๙)*
+* [ปังสุกูลิกังคกถา](<03_dhutanganiddesa.html#๑-ปังสุกูลิกังคกถา>) *(หน้า ๘๙)*
 * [เตจีวริกังคกถา](03_dhutanganiddesa.md#tecivarikangakatha) *(หน้า ๙๔)*
 * [ปิณฑปาติกังคกถา](03_dhutanganiddesa.md#pindapatikangakatha) *(หน้า ๙๖)*
 * [สปทานจาริกังคกถา](03_dhutanganiddesa.md#sapadanacarikangakatha) *(หน้า ๑๐๐)*
