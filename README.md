@@ -48,7 +48,7 @@
 * [โทษแห่งศีลวิบัติ](02_silaniddesa.md#โทษแห่งศีลวิบัติ) *(หน้า ๗๕)*
 * [อานิสงส์ของศีลสมบัติ](02_silaniddesa.md#อานิสงส์ของศีลสมบัติ) *(หน้า ๘๐)*
 
-### [ปริจเฉทที่ ๒ ธุดังคนิเทศ](03_dhutanganiddesa.md)
+### [ปริจเฉทที่ ๒ ธุตังคนิเทศ](03_dhutanganiddesa.md)
 * [ธุดงค์ ๑๓ ประการ](03_dhutanganiddesa.md#ธุดงค์-๑๓-ประการ) *(หน้า ๘๓)*
 * [ปังสุกูลิกังคกถา](03_dhutanganiddesa.md#pangsukulikangakatha) *(หน้า ๘๙)*
 * [เตจีวริกังคกถา](03_dhutanganiddesa.md#tecivarikangakatha) *(หน้า ๙๔)*
