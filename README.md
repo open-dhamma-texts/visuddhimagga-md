@@ -48,25 +48,25 @@
 * [โทษแห่งศีลวิบัติ](02_silaniddesa.md#โทษแห่งศีลวิบัติ) *(หน้า ๗๕)*
 * [อานิสงส์ของศีลสมบัติ](02_silaniddesa.md#อานิสงส์ของศีลสมบัติ) *(หน้า ๘๐)*
 
-### [ปริจเฉทที่ ๒ ธุตังคนิเทศ](<03_dhutanganiddesa.md>)
-- [ธุดงค์ ๑๓ ประการ](<03_dhutanganiddesa.md>) *(หน้า ๘๓)* *(ข้อ ๒๒)*
-- [ปังสุกูลิกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๘๙)* *(ข้อ ๒๔)*
-- [เตจีวริกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๙๔)* *(ข้อ ๒๕)*
-- [ปิณฑปาติกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๙๖)* *(ข้อ ๒๖)*
-- [สปทานจาริกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๑๐๐)* *(ข้อ ๒๗)*
-- [เอกาสนิกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๑๐๒)* *(ข้อ ๒๘)*
-- [ปัตตปิณฑิกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๑๐๕)* *(ข้อ ๒๙)*
-- [ขลุปัจฉาภัตติกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๑๐๗)* *(ข้อ ๓๐)*
-- [อารัญญิกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๑๐๙)* *(ข้อ ๓๑)*
-- [รุกขมูลิกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๑๑๓)* *(ข้อ ๓๒)*
-- [อัพโภกาสิกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๑๑๖)* *(ข้อ ๓๓)*
-- [โสสานิกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๑๑๘)* *(ข้อ ๓๔)*
-- [ยถาสันถติกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๑๒๑)* *(ข้อ ๓๕)*
-- [เนสัชชิกังคกถา](<03_dhutanganiddesa.md>) *(หน้า ๑๒๓)* *(ข้อ ๓๖)*
-- [ธุตังคปกิณณกกถา](<03_dhutanganiddesa.md>) *(หน้า ๑๒๕)* *(ข้อ ๓๗)*
-- [วินิจฉัยโดยความเป็นกุสลติกะ](<03_dhutanganiddesa.md>) *(หน้า ๑๒๖)* *(ข้อ ๓๗)*
-- [วินิจฉัยโดยแยกเป็นเป็นคำ ๆ มีคำว่า ธุตะ เป็นต้น](<03_dhutanganiddesa.md>) *(หน้า ๑๒๗)* *(ข้อ ๓๗)*
-- [วินิจฉัยโดยย่อและโดยพิสดาร](<03_dhutanganiddesa.md>) *(หน้า ๑๒๙)* *(ข้อ ๓๗)*
+### [ปริจเฉทที่ ๒ ธุดังคนิเทศ](03_dhutanganiddesa.md)
+* [ธุดงค์ ๑๓ ประการ](03_dhutanganiddesa.md#ธุดงค์-๑๓-ประการ) *(หน้า ๘๓)*
+* [ปังสุกูลิกังคกถา](03_dhutanganiddesa.md#pangsukulikangakatha) *(หน้า ๘๙)*
+* [เตจีวริกังคกถา](03_dhutanganiddesa.md#tecivarikangakatha) *(หน้า ๙๔)*
+* [ปิณฑปาติกังคกถา](03_dhutanganiddesa.md#pindapatikangakatha) *(หน้า ๙๖)*
+* [สปทานจาริกังคกถา](03_dhutanganiddesa.md#sapadanacarikangakatha) *(หน้า ๑๐๐)*
+* [เอกาสนิกังคกถา](03_dhutanganiddesa.md#ekasanikangakatha) *(หน้า ๑๐๒)*
+* [ปัตตปิณฑิกังคกถา](03_dhutanganiddesa.md#pattapindikangakatha) *(หน้า ๑๐๕)*
+* [ขลุปัจฉาภัตติกังคกถา](03_dhutanganiddesa.md#khalupacchabhattikangakatha) *(หน้า ๑๐๗)*
+* [อารัญญิกังคกถา](03_dhutanganiddesa.md#arannikangakatha) *(หน้า ๑๐๙)*
+* [รุกขมูลิกังคกถา](03_dhutanganiddesa.md#rukkhamulikangakatha) *(หน้า ๑๑๓)*
+* [อัพโภกาสิกังคกถา](03_dhutanganiddesa.md#abbhokasikangakatha) *(หน้า ๑๑๖)*
+* [โสสานิกังคกถา](03_dhutanganiddesa.md#sosanikangakatha) *(หน้า ๑๑๘)*
+* [ยถาสันถติกังคกถา](03_dhutanganiddesa.md#yathasanthatikangakatha) *(หน้า ๑๒๑)*
+* [เนสัชชิกังคกถา](03_dhutanganiddesa.md#nesajjikangakatha) *(หน้า ๑๒๓)*
+* [ธุตังคปกิณณกกถา](03_dhutanganiddesa.md#ธุตังคปกิณณกกถา) *(หน้า ๑๒๕)*
+* [วินิจฉัยโดยความเป็นกุสลติกะ](03_dhutanganiddesa.md#วินิจฉัยโดยความเป็นกุสลติกะ) *(หน้า ๑๒๖)*
+* [วินิจฉัยโดยแยกเป็นคำ ๆ มีคำว่า ธุตะ เป็นต้น](03_dhutanganiddesa.md#วินิจฉัยโดยแยกเป็นคำ-ๆ-มีคำว่า-ธุตะ-เป็นต้น) *(หน้า ๑๒๗)*
+* [วินิจฉัยโดยย่อและโดยพิสดาร](03_dhutanganiddesa.md#วินิจฉัยโดยย่อและโดยพิสดาร) *(หน้า ๑๒๙)*
 
 ### [ปริจเฉทที่ ๓ กัมมัฏฐานคหณนิเทศ](04_kammatthanagahananiddesa.md)
 * [ปัญหาในสมาธิ ๘ ข้อ](04_kammatthanagahananiddesa.md#ปัญหาในสมาธิ-๘-ข้อ) *(หน้า ๑๓๓)*
