@@ -50,22 +50,22 @@
 
 ### [ปริจเฉทที่ ๒ ธุตังคนิเทศ](<03 - dhutanganiddesa.md>)
 - [ธุดงค์ ๑๓ ประการ](<03 - dhutanganiddesa.md>) *(ข้อ ๒๒)*
-- [๑. ปังสุกูลิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๔)*
-- [๒. เตจีวริกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๕)*
-- [๓. ปิณฑปาติกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๖)*
-- [๔. สปทานจาริกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๗)*
-- [๕. เอกาสนิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๘)*
-- [๖. ปัตตปิณฑิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๙)*
-- [๗. ขลุปัจฉาภัตติกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๐)*
-- [๘. อารัญญิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๑)*
-- [๙. รุกขมูลิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๒)*
-- [๑๐. อัพโภกาสิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๓)*
-- [๑๑. โสสานิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๔)*
-- [๑๒. ยถาสันถติกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๕)*
-- [๑๓. เนสัชชิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๖)*
+- [ปังสุกูลิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๔)*
+- [เตจีวริกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๕)*
+- [ปิณฑปาติกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๖)*
+- [สปทานจาริกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๗)*
+- [เอกาสนิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๘)*
+- [ปัตตปิณฑิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๒๙)*
+- [ขลุปัจฉาภัตติกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๐)*
+- [อารัญญิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๑)*
+- [รุกขมูลิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๒)*
+- [อัพโภกาสิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๓)*
+- [โสสานิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๔)*
+- [ยถาสันถติกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๕)*
+- [เนสัชชิกังคกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๖)*
 - [ธุตังคปกิณณกกถา](<03 - dhutanganiddesa.md>) *(ข้อ ๓๗)*
 - [วินิจฉัยโดยความเป็นกุสลติกะ](<03 - dhutanganiddesa.md>) *(ข้อ ๓๗)*
-- [วินิจฉัยโดยแยกเป็นคำ ๆ มีคำว่า ธุตะ เป็นต้น](<03 - dhutanganiddesa.md>) *(ข้อ ๓๗)*
+- [วินิจฉัยโดยแยกเป็นเป็นคำ ๆ มีคำว่า ธุตะ เป็นต้น](<03 - dhutanganiddesa.md>) *(ข้อ ๓๗)*
 - [วินิจฉัยโดยย่อและโดยพิสดาร](<03 - dhutanganiddesa.md>) *(ข้อ ๓๗)*
 
 ### [ปริจเฉทที่ ๓ กัมมัฏฐานคหณนิเทศ](04_kammatthanagahananiddesa.md)
