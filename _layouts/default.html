@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page.title | default: "คัมภีร์วิสุทธิมรรค" }}</title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link href="{{ '/pagefind/pagefind-ui.css' | relative_url }}" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1><a href="{{ '/' | relative_url }}">คัมภีร์วิสุทธิมรรค</a></h1>
+    <div id="search"></div>
+  </header>
+
+  <main data-pagefind-body>
+    {{ content }}
+  </main>
+
+  <script src="{{ '/pagefind/pagefind-ui.js' | relative_url }}"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      new PagefindUI({ element: "#search", showSubResults: true });
+    });
+  </script>
+</body>
+</html>
