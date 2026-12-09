@@ -144,9 +144,9 @@
 - [อธิบายโดยไม่มีเครื่องหมาย](08_anussatikammatthananiddesa.md#๖-อธิบายโดยไม่มีเครื่องหมาย) *(หน้า ๔๐๗)*
 - [อธิบายโดยมีกำหนดระยะกาล](08_anussatikammatthananiddesa.md#๗-อธิบายโดยมีกำหนดระยะกาล) *(หน้า ๔๐๘)*
 - [อธิบายโดยมีขณะเล็กน้อย](08_anussatikammatthananiddesa.md#๘-อธิบายโดยมีขณะเล็กน้อย) *(หน้า ๔๐๙)*
-- [กายคตาสติกถา](08_anussatikammatthananiddesa.md#กายคตาสติกถา) *(หน้า ๔๑๑)*
-- [อานาปานสติกถา](08_anussatikammatthananiddesa.md#อานาปานสติกถา) *(หน้า ๔๔๒)*
-- [อุปสมานุสสติกถา](08_anussatikammatthananiddesa.md#อุปสมานุสสติกถา) *(หน้า ๔๗๘)*
+- [กายคตาสติกถา](08_anussatikammatthananiddesa.md#๒-กายคตาสติกถา) *(หน้า ๔๑๑)*
+- [อานาปานสติกถา](08_anussatikammatthananiddesa.md#๓-อานาปานสติกถา) *(หน้า ๔๔๒)*
+- [อุปสมานุสสติกถา](08_anussatikammatthananiddesa.md#๔-อุปสมานุสสติกถา) *(หน้า ๔๗๘)*
 
 ### [ปริจเฉทที่ ๙ พรหมวิหารนิเทศ](09_brahmaviharaniddesa.md)
 - [เมตตาภาวนา](09_brahmaviharaniddesa.md#เมตตาภาวนา) *(หน้า ๔๘๑)*
