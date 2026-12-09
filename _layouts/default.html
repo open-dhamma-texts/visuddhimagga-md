@@ -6,6 +6,7 @@
   <title>{{ page.title | default: site.title }}</title>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <style>
+    html { scroll-behavior: smooth; }
     .custom-search-box { margin-bottom: 2em; position: relative; }
     .custom-search-input {
       width: 100%; padding: 12px 16px; font-size: 16px;
@@ -28,6 +29,17 @@
     .search-excerpt { font-size: 0.92em; line-height: 1.6; margin-top: 2px; opacity: 0.9; }
     mark.hl { background-color: #fff3b0; color: #000; padding: 0 3px; border-radius: 3px; }
     body.dark-mode mark.hl { background-color: #e3b341; color: #000; }
+
+    /* เอฟเฟกต์ไฮไลต์หัวข้อชั่วคราวเมื่อกระโดดมาถึง */
+    @keyframes targetFlash {
+      0% { background-color: rgba(227, 179, 65, 0.45); }
+      100% { background-color: transparent; }
+    }
+    .jump-highlight {
+      animation: targetFlash 3s ease-out;
+      border-radius: 6px;
+      padding: 2px 6px;
+    }
   </style>
 </head>
 <body>
@@ -64,6 +76,21 @@
       const isDark = document.body.classList.contains('dark-mode');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
       themeBtn.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+    });
+
+    // ระบบกระโดดไปยังหัวข้อที่คลิกจากหน้าค้นหา (ทำงานทันทีเมื่อเปิดหน้า)
+    window.addEventListener('DOMContentLoaded', () => {
+      const targetHeading = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      if (targetHeading) {
+        const headings = document.querySelectorAll('main h1, main h2, main h3, main h4');
+        for (const h of headings) {
+          if (h.textContent.trim() === targetHeading || h.id === targetHeading) {
+            h.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            h.classList.add('jump-highlight');
+            break;
+          }
+        }
+      }
     });
 
     // ระบบค้นหาตรงคำเป๊ะ (Exact Substring Search)
@@ -147,12 +174,16 @@
       matches.forEach(m => {
         const div = document.createElement('div');
         div.className = 'search-result-item';
-        let subHtml = m.subs.map(s => `
-          <div class="search-sub-item">
-            ${s.heading ? `<a href="${m.url}" class="search-sub-title">↳ ${highlight(s.heading, q)}</a>` : ''}
-            <div class="search-excerpt">${highlight(s.snippet, q)}</div>
-          </div>
-        `).join('');
+        let subHtml = m.subs.map(s => {
+          // แนบชื่อหัวข้อย่อยไปกับลิงก์เพื่อให้กระโดดข้ามไปจุดนั้นทันที
+          const jumpUrl = s.heading ? `${m.url}#${encodeURIComponent(s.heading)}` : m.url;
+          return `
+            <div class="search-sub-item">
+              ${s.heading ? `<a href="${jumpUrl}" class="search-sub-title">↳ ${highlight(s.heading, q)}</a>` : ''}
+              <div class="search-excerpt">${highlight(s.snippet, q)}</div>
+            </div>
+          `;
+        }).join('');
         div.innerHTML = `<a href="${m.url}" class="search-result-chapter">${highlight(m.chapterTitle, q)}</a>${subHtml}`;
         searchResults.appendChild(div);
       });
