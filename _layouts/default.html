@@ -33,15 +33,10 @@
         showSubResults: true,
         showImages: false,
         excerptLength: 45,
-        processTerm: function (term) {
-          const clean = term.trim();
-          if (!clean || clean.includes('"')) return term;
-          return clean.split(/\s+/).map(word => `"${word}"`).join(' ');
-        },
         ranking: {
           pageLength: 0.0,
           termFrequency: 0.2,
-          termSimilarity: 1.0,
+          termSimilarity: 0.5,
           termSaturation: 0.5
         },
         translations: {
