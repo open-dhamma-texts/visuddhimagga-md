@@ -5,7 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title | default: site.title }}</title>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
-  <link href="{{ '/pagefind/pagefind-ui.css' | relative_url }}" rel="stylesheet">
+  <style>
+    .custom-search-box { margin-bottom: 2em; position: relative; }
+    .custom-search-input {
+      width: 100%; padding: 12px 16px; font-size: 16px;
+      border-radius: 8px; border: 1px solid #d0d7de;
+      background: #ffffff; color: #24292f; box-sizing: border-box;
+    }
+    body.dark-mode .custom-search-input {
+      background: #161b22; color: #c9d1d9; border-color: #30363d;
+    }
+    .search-status { margin-top: 10px; font-size: 0.9em; opacity: 0.8; }
+    .search-result-item {
+      padding: 16px 0; border-bottom: 1px solid #eaecef;
+    }
+    body.dark-mode .search-result-item { border-bottom-color: #21262d; }
+    .search-result-chapter {
+      font-size: 1.2em; font-weight: bold; text-decoration: none; display: block; margin-bottom: 6px;
+    }
+    .search-sub-item { margin-left: 16px; margin-top: 8px; }
+    .search-sub-title { font-weight: bold; font-size: 0.95em; text-decoration: none; display: block; }
+    .search-excerpt { font-size: 0.92em; line-height: 1.6; margin-top: 2px; opacity: 0.9; }
+    mark.hl { background-color: #fff3b0; color: #000; padding: 0 3px; border-radius: 3px; }
+    body.dark-mode mark.hl { background-color: #e3b341; color: #000; }
+  </style>
 </head>
 <body>
   <div class="container-lg px-3 my-5 markdown-body">
@@ -16,55 +39,123 @@
       <button id="theme-btn" class="theme-toggle">🌙 โหมดมืด</button>
     </header>
     
-    <!-- ช่องค้นหา -->
-    <div id="search" style="margin-bottom: 2em;"></div>
+    <!-- ช่องค้นหาตรงคำเป๊ะ -->
+    <div class="custom-search-box">
+      <input type="text" id="search-input" class="custom-search-input" placeholder="ค้นหาคำศัพท์บาลี-ไทย, หัวข้อธรรม... (เช่น อาโปกสิณ)">
+      <div id="search-status" class="search-status"></div>
+      <div id="search-results"></div>
+    </div>
 
     <!-- เนื้อหา -->
-    <main data-pagefind-body>
+    <main>
       {{ content }}
     </main>
   </div>
 
-  <script src="{{ '/pagefind/pagefind-ui.js' | relative_url }}"></script>
   <script>
-    window.addEventListener('DOMContentLoaded', () => {
-      new PagefindUI({ 
-        element: "#search", 
-        showSubResults: true,
-        showImages: false,
-        excerptLength: 45,
-        ranking: {
-          pageLength: 0.0,
-          termFrequency: 0.2,
-          termSimilarity: 0.5,
-          termSaturation: 0.5
-        },
-        translations: {
-          placeholder: "ค้นหาคำศัพท์บาลี-ไทย, หัวข้อธรรม...",
-          clear_search: "ล้างคำค้นหา",
-          load_more: "โหลดผลลัพธ์เพิ่มเติม",
-          search_label: "ค้นหาในคัมภีร์วิสุทธิมรรค",
-          filters_label: "ตัวกรอง",
-          zero_results: "ไม่พบคำว่า [SEARCH_TERM] ในคัมภีร์",
-          many_results: "พบ [COUNT] แห่งสำหรับคำว่า [SEARCH_TERM]",
-          one_result: "พบ 1 แห่งสำหรับคำว่า [SEARCH_TERM]",
-          searching: "กำลังค้นหา [SEARCH_TERM]..."
-        }
-      });
-    });
-
     // ระบบสลับ Dark Mode
     const themeBtn = document.getElementById('theme-btn');
     if (localStorage.getItem('theme') === 'dark') {
       document.body.classList.add('dark-mode');
       themeBtn.textContent = '☀️ โหมดสว่าง';
     }
-
     themeBtn.addEventListener('click', () => {
       document.body.classList.toggle('dark-mode');
       const isDark = document.body.classList.contains('dark-mode');
       localStorage.setItem('theme', isDark ? 'dark' : 'light');
       themeBtn.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
+    });
+
+    // ระบบค้นหาตรงคำเป๊ะ (Exact Substring Search)
+    let searchIndex = [];
+    const searchInput = document.getElementById('search-input');
+    const searchStatus = document.getElementById('search-status');
+    const searchResults = document.getElementById('search-results');
+
+    fetch("{{ '/search.json' | relative_url }}")
+      .then(res => res.json())
+      .then(data => {
+        searchIndex = data.map(item => {
+          const lines = item.content.split('\n');
+          let chapterTitle = item.name.replace('.md', '');
+          const sections = [];
+          let currentSec = { heading: '', text: [] };
+
+          lines.forEach(line => {
+            const h1 = line.match(/^#\s+(.+)/);
+            const hSub = line.match(/^#{2,4}\s+(.+)/);
+            if (h1) {
+              chapterTitle = h1[1].trim();
+            } else if (hSub) {
+              if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
+              currentSec = { heading: hSub[1].trim(), text: [] };
+            } else if (line.trim() && !line.startsWith('---')) {
+              currentSec.text.push(line.replace(/[*_`]/g, '').trim());
+            }
+          });
+          if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
+          return { url: item.url, chapterTitle, sections };
+        });
+      });
+
+    function highlight(text, query) {
+      const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return text.replace(new RegExp(`(${escaped})`, 'gi'), '<mark class="hl">$1</mark>');
+    }
+
+    function getSnippet(fullText, query) {
+      const idx = fullText.toLowerCase().indexOf(query.toLowerCase());
+      if (idx === -1) return '';
+      const start = Math.max(0, idx - 60);
+      const end = Math.min(fullText.length, idx + query.length + 100);
+      return (start > 0 ? '...' : '') + fullText.slice(start, end) + (end < fullText.length ? '...' : '');
+    }
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim();
+      searchResults.innerHTML = '';
+      if (!q) { searchStatus.textContent = ''; return; }
+
+      const matches = [];
+      searchIndex.forEach(doc => {
+        let score = 0;
+        const matchedSubs = [];
+        if (doc.chapterTitle.includes(q)) score += 50;
+
+        doc.sections.forEach(sec => {
+          const joinedText = sec.text.join(' ');
+          const inHead = sec.heading.includes(q);
+          const inBody = joinedText.includes(q);
+          if (inHead || inBody) {
+            if (inHead) score += 20;
+            if (inBody) score += 5;
+            matchedSubs.push({
+              heading: sec.heading,
+              snippet: inBody ? getSnippet(joinedText, q) : joinedText.slice(0, 120) + '...'
+            });
+          }
+        });
+
+        if (score > 0) {
+          matches.push({ url: doc.url, chapterTitle: doc.chapterTitle, score, subs: matchedSubs.slice(0, 3) });
+        }
+      });
+
+      matches.sort((a, b) => b.score - a.score);
+      searchStatus.textContent = matches.length ? `พบ ${matches.length} ปริจเฉทสำหรับคำว่า "${q}"` : `ไม่พบคำว่า "${q}" ในคัมภีร์`;
+
+      matches.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'search-result-item';
+        let subHtml = m.subs.map(s => `
+          <div class="search-sub-item">
+            ${s.heading ? `<a href="${m.url}" class="search-sub-title">↳ ${highlight(s.heading, q)}</a>` : ''}
+            <div class="search-excerpt">${highlight(s.snippet, q)}</div>
+          </div>
+        `).join('');
+        div.innerHTML = `<a href="${m.url}" class="search-result-chapter">${highlight(m.chapterTitle, q)}</a>${subHtml}`;
+        searchResults.appendChild(div);
+      });
     });
   </script>
 </body>
