@@ -1,3 +1,9 @@
+markdown
+---
+layout: default
+title: สารบัญ - คัมภีร์วิสุทธิมรรค
+---
+
 <div align="center">
   <img src="images/Cover2.jpg" width="220" alt="หน้าปกคัมภีร์วิสุทธิมรรค">
   <h1>คัมภีร์วิสุทธิมรรค</h1>
