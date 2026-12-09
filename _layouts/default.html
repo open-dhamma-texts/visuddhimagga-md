@@ -25,9 +25,31 @@
 
   <script src="{{ '/pagefind/pagefind-ui.js' | relative_url }}"></script>
   <script>
-    // ระบบค้นหา Pagefind
+    // ระบบค้นหา Pagefind (ปรับจูนสำหรับคัมภีร์วิสุทธิมรรค)
     window.addEventListener('DOMContentLoaded', () => {
-      new PagefindUI({ element: "#search", showSubResults: true });
+      new PagefindUI({ 
+        element: "#search", 
+        showSubResults: true,
+        showImages: false,
+        excerptLength: 45,
+        ranking: {
+          pageLength: 0.1,
+          termFrequency: 0.8,
+          termSimilarity: 1.0,
+          termSaturation: 1.5
+        },
+        translations: {
+          placeholder: "ค้นหาคำศัพท์บาลี-ไทย, หัวข้อธรรม...",
+          clear_search: "ล้างคำค้นหา",
+          load_more: "โหลดผลลัพธ์เพิ่มเติม",
+          search_label: "ค้นหาในคัมภีร์วิสุทธิมรรค",
+          filters_label: "ตัวกรอง",
+          zero_results: "ไม่พบคำว่า [SEARCH_TERM] ในคัมภีร์",
+          many_results: "พบ [COUNT] แห่งสำหรับคำว่า [SEARCH_TERM]",
+          one_result: "พบ 1 แห่งสำหรับคำว่า [SEARCH_TERM]",
+          searching: "กำลังค้นหา [SEARCH_TERM]..."
+        }
+      });
     });
 
     // ระบบสลับ Dark Mode และจำค่าไว้ในเบราว์เซอร์
