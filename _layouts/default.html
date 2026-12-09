@@ -9,12 +9,15 @@
 </head>
 <body>
   <div class="container-lg px-3 my-5 markdown-body">
-    <h1><a href="{{ '/' | relative_url }}">คัมภีร์วิสุทธิมรรค</a></h1>
+    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1em;">
+      <h1 style="margin: 0;"><a href="{{ '/' | relative_url }}">คัมภีร์วิสุทธิมรรค</a></h1>
+      <button id="theme-btn" class="theme-toggle">🌙 โหมดมืด</button>
+    </header>
     
-    <!-- ช่องค้นหาจะมาแสดงตรงนี้ -->
+    <!-- ช่องค้นหา -->
     <div id="search" style="margin-bottom: 2em;"></div>
 
-    <!-- เนื้อหาของแต่ละหน้าจะมาแสดงตรงนี้ -->
+    <!-- เนื้อหา -->
     <main data-pagefind-body>
       {{ content }}
     </main>
@@ -22,8 +25,23 @@
 
   <script src="{{ '/pagefind/pagefind-ui.js' | relative_url }}"></script>
   <script>
+    // ระบบค้นหา Pagefind
     window.addEventListener('DOMContentLoaded', () => {
       new PagefindUI({ element: "#search", showSubResults: true });
+    });
+
+    // ระบบสลับ Dark Mode และจำค่าไว้ในเบราว์เซอร์
+    const themeBtn = document.getElementById('theme-btn');
+    if (localStorage.getItem('theme') === 'dark') {
+      document.body.classList.add('dark-mode');
+      themeBtn.textContent = '☀️ โหมดสว่าง';
+    }
+
+    themeBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      themeBtn.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
     });
   </script>
 </body>
