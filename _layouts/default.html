@@ -32,7 +32,21 @@
     .search-excerpt { font-size: 0.92em; line-height: 1.6; margin-top: 2px; opacity: 0.9; }
     mark.hl { background-color: #fff3b0; color: #000; padding: 0 3px; border-radius: 3px; }
     body.dark-mode mark.hl { background-color: #e3b341; color: #000; }
-
+    .download-btn {
+      padding: 4px 12px;
+      font-size: 0.85em;
+      border-radius: 6px;
+      background-color: #cfc9b8;
+      border: 1px solid #b5ae9c;
+      color: #141210 !important;
+      text-decoration: none !important;
+      display: inline-block;
+    }
+    body.dark-mode .download-btn {
+      border-color: #3d3932;
+      background-color: #262420;
+      color: #e2dac9 !important;
+    }
     @keyframes targetFlash {
       0% { background-color: rgba(227, 179, 65, 0.45); }
       100% { background-color: transparent; }
@@ -56,21 +70,28 @@
       <button id="theme-btn" class="theme-toggle">🌙 โหมดมืด</button>
     </header>
     
-    <!-- ช่องค้นหาตรงคำเป๊ะ -->
     <div class="custom-search-box">
       <input type="text" id="search-input" class="custom-search-input" placeholder="ค้นหาคำศัพท์บาลี-ไทย, หัวข้อธรรม... (เช่น อาโปกสิณ)">
       <div id="search-status" class="search-status"></div>
       <div id="search-results"></div>
     </div>
 
-    <!-- เนื้อหา -->
+    {% if page.name != "index.md" and page.name != "README.md" %}
+      <div style="text-align: right; margin-bottom: 1em;">
+        <a href="{{ site.github.repository_url }}/raw/main/{{ page.path }}" 
+           download="{{ page.name }}" 
+           target="_blank"
+           class="download-btn">
+          📥 ดาวน์โหลดไฟล์ต้นฉบับ (.md)
+        </a>
+      </div>
+    {% endif %}
+
     <main>
       {{ content }}
     </main>
   </div>
-
   <script>
-    // ระบบสลับ Dark Mode
     const themeBtn = document.getElementById('theme-btn');
     if (localStorage.getItem('theme') === 'dark') {
       document.body.classList.add('dark-mode');
@@ -83,7 +104,6 @@
       themeBtn.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
     });
 
-    // ระบบกระโดดไปยังหัวข้อที่คลิกจากหน้าค้นหา
     window.addEventListener('DOMContentLoaded', () => {
       const targetHeading = decodeURIComponent(window.location.hash.replace(/^#/, ''));
       if (targetHeading) {
@@ -98,7 +118,6 @@
       }
     });
 
-    // ระบบค้นหาตรงคำเป๊ะ
     let searchIndex = [];
     const searchInput = document.getElementById('search-input');
     const searchStatus = document.getElementById('search-status');
