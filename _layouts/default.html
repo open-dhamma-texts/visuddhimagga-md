@@ -9,15 +9,17 @@
 </head>
 <body>
   <div class="container-lg px-3 my-5 markdown-body">
-    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1em;">
-      <h1 style="margin: 0;"><a href="{{ '/' | relative_url }}">คัมภีร์วิสุทธิมรรค</a></h1>
+    <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; padding-bottom: 1em; border-bottom: 1px solid #30363d;">
+      <div style="font-size: 1.6em; font-weight: bold;">
+        <a href="{{ '/' | relative_url }}" style="text-decoration: none;">คัมภีร์วิสุทธิมรรค</a>
+      </div>
       <button id="theme-btn" class="theme-toggle">🌙 โหมดมืด</button>
     </header>
     
     <!-- ช่องค้นหา -->
     <div id="search" style="margin-bottom: 2em;"></div>
 
-    <!-- เนื้อหา -->
+    <!-- เนื้อหา (ระบบจะดึง # ปริจเฉทที่... จากบรรทัดแรกของคุณเป็นชื่อหัวข้อหลักอัตโนมัติ) -->
     <main data-pagefind-body>
       {{ content }}
     </main>
@@ -25,13 +27,17 @@
 
   <script src="{{ '/pagefind/pagefind-ui.js' | relative_url }}"></script>
   <script>
-    // ระบบค้นหา Pagefind (ปรับจูนสำหรับคัมภีร์วิสุทธิมรรค)
     window.addEventListener('DOMContentLoaded', () => {
       new PagefindUI({ 
         element: "#search", 
         showSubResults: true,
         showImages: false,
         excerptLength: 45,
+        processTerm: function (term) {
+          const clean = term.trim();
+          if (!clean || clean.includes('"')) return term;
+          return clean.split(/\s+/).map(word => `"${word}"`).join(' ');
+        },
         ranking: {
           pageLength: 0.1,
           termFrequency: 0.8,
@@ -52,7 +58,7 @@
       });
     });
 
-    // ระบบสลับ Dark Mode และจำค่าไว้ในเบราว์เซอร์
+    // ระบบสลับ Dark Mode
     const themeBtn = document.getElementById('theme-btn');
     if (localStorage.getItem('theme') === 'dark') {
       document.body.classList.add('dark-mode');
