@@ -47,8 +47,11 @@
 <body>
   <div class="container-lg px-3 my-5 markdown-body">
     <header style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5em; padding-bottom: 1em; border-bottom: 1px solid #30363d;">
-      <div style="font-size: 1.6em; font-weight: bold;">
-        <a href="{{ '/' | relative_url }}" style="text-decoration: none;">คัมภีร์วิสุทธิมรรค</a>
+      <div>
+        <a href="https://github.io" style="font-size: 0.9em; text-decoration: none; opacity: 0.85;">← ห้องสมุดธรรมะ</a>
+        <div style="font-size: 1.6em; font-weight: bold; margin-top: 4px;">
+          <a href="{{ '/' | relative_url }}" style="text-decoration: none;">คัมภีร์วิสุทธิมรรค</a>
+        </div>
       </div>
       <button id="theme-btn" class="theme-toggle">🌙 โหมดมืด</button>
     </header>
@@ -95,7 +98,7 @@
       }
     });
 
-    // ระบบค้นหาตรงคำเป๊ะ (ปรับปรุงการดึงชื่อหัวข้อและตัดโค้ดเชิงอรรถ)
+    // ระบบค้นหาตรงคำเป๊ะ
     let searchIndex = [];
     const searchInput = document.getElementById('search-input');
     const searchStatus = document.getElementById('search-status');
@@ -112,7 +115,6 @@
 
           lines.forEach(line => {
             const trimmed = line.trim();
-            // ข้ามบรรทัดคำอธิบายเชิงอรรถด้านล่างสุด [^p9-1]: ...
             if (/^\[\^[^\]]+\]:/.test(trimmed)) return;
 
             const h1 = trimmed.match(/^#\s+(.+)/);
@@ -123,7 +125,6 @@
               if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
               currentSec = { heading: hSub[1].trim(), text: [] };
             } else if (trimmed && trimmed !== '---' && trimmed !== '***') {
-              // ลบโค้ดเชิงอรรถ [^...] และเครื่องหมายตัวหนา/ตัวเอียงออกให้อ่านคลีนๆ
               const cleanText = trimmed
                 .replace(/\[\^[^\]]+\]/g, '')
                 .replace(/[*_`>]/g, '')
