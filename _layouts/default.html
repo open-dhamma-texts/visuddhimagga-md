@@ -33,7 +33,6 @@
     mark.hl { background-color: #fff3b0; color: #000; padding: 0 3px; border-radius: 3px; }
     body.dark-mode mark.hl { background-color: #e3b341; color: #000; }
 
-    /* เอฟเฟกต์ไฮไลต์หัวข้อชั่วคราวเมื่อกระโดดมาถึง */
     @keyframes targetFlash {
       0% { background-color: rgba(227, 179, 65, 0.45); }
       100% { background-color: transparent; }
@@ -81,7 +80,7 @@
       themeBtn.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
     });
 
-    // ระบบกระโดดไปยังหัวข้อที่คลิกจากหน้าค้นหา (ทำงานทันทีเมื่อเปิดหน้า)
+    // ระบบกระโดดไปยังหัวข้อที่คลิกจากหน้าค้นหา
     window.addEventListener('DOMContentLoaded', () => {
       const targetHeading = decodeURIComponent(window.location.hash.replace(/^#/, ''));
       if (targetHeading) {
@@ -96,7 +95,7 @@
       }
     });
 
-    // ระบบค้นหาตรงคำเป๊ะ (Exact Substring Search)
+    // ระบบค้นหาตรงคำเป๊ะ (ปรับปรุงการดึงชื่อหัวข้อและตัดโค้ดเชิงอรรถ)
     let searchIndex = [];
     const searchInput = document.getElementById('search-input');
     const searchStatus = document.getElementById('search-status');
@@ -112,15 +111,24 @@
           let currentSec = { heading: '', text: [] };
 
           lines.forEach(line => {
-            const h1 = line.match(/^#\s+(.+)/);
-            const hSub = line.match(/^#{2,4}\s+(.+)/);
+            const trimmed = line.trim();
+            // ข้ามบรรทัดคำอธิบายเชิงอรรถด้านล่างสุด [^p9-1]: ...
+            if (/^\[\^[^\]]+\]:/.test(trimmed)) return;
+
+            const h1 = trimmed.match(/^#\s+(.+)/);
+            const hSub = trimmed.match(/^#{2,4}\s+(.+)/);
             if (h1) {
               chapterTitle = h1[1].trim();
             } else if (hSub) {
               if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
               currentSec = { heading: hSub[1].trim(), text: [] };
-            } else if (line.trim() && !line.startsWith('---')) {
-              currentSec.text.push(line.replace(/[*_`]/g, '').trim());
+            } else if (trimmed && trimmed !== '---' && trimmed !== '***') {
+              // ลบโค้ดเชิงอรรถ [^...] และเครื่องหมายตัวหนา/ตัวเอียงออกให้อ่านคลีนๆ
+              const cleanText = trimmed
+                .replace(/\[\^[^\]]+\]/g, '')
+                .replace(/[*_`>]/g, '')
+                .trim();
+              if (cleanText) currentSec.text.push(cleanText);
             }
           });
           if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
