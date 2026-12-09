@@ -19,7 +19,7 @@
     <!-- ช่องค้นหา -->
     <div id="search" style="margin-bottom: 2em;"></div>
 
-    <!-- เนื้อหา (ระบบจะดึง # ปริจเฉทที่... จากบรรทัดแรกของคุณเป็นชื่อหัวข้อหลักอัตโนมัติ) -->
+    <!-- เนื้อหา -->
     <main data-pagefind-body>
       {{ content }}
     </main>
@@ -39,10 +39,10 @@
           return clean.split(/\s+/).map(word => `"${word}"`).join(' ');
         },
         ranking: {
-          pageLength: 0.1,
-          termFrequency: 0.8,
+          pageLength: 0.0,
+          termFrequency: 0.2,
           termSimilarity: 1.0,
-          termSaturation: 1.5
+          termSaturation: 0.5
         },
         translations: {
           placeholder: "ค้นหาคำศัพท์บาลี-ไทย, หัวข้อธรรม...",
