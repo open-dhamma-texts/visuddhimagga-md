@@ -31,3 +31,45 @@
   font-style: normal;
   color: #24292e;
 }
+/* --- ตั้งค่า Dark Mode --- */
+body.dark-mode {
+  background-color: #0d1117;
+  color: #c9d1d9;
+
+  a {
+    color: #58a6ff;
+  }
+
+  .markdown-body h2 {
+    border-bottom-color: #21262d;
+  }
+
+  .markdown-body h4, h4 {
+    color: #f0f6fc;
+  }
+
+  /* ปรับสีช่องค้นหา Pagefind ให้เข้ากับ Dark Mode */
+  --pagefind-ui-primary: #58a6ff;
+  --pagefind-ui-text: #c9d1d9;
+  --pagefind-ui-background: #161b22;
+  --pagefind-ui-border: #30363d;
+  --pagefind-ui-tag: #21262d;
+}
+
+/* ตกแต่งปุ่มกดสลับโหมด */
+.theme-toggle {
+  float: right;
+  padding: 6px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid #d0d7de;
+  background-color: #f6f8fa;
+  color: #24292f;
+}
+
+body.dark-mode .theme-toggle {
+  border-color: #30363d;
+  background-color: #21262d;
+  color: #c9d1d9;
+}
