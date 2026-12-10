@@ -138,9 +138,12 @@
 
             const h1 = trimmed.match(/^#\s+(.+)/);
             const hSub = trimmed.match(/^#{2,4}\s+(.+)/);
-            if (h1) {
+                        if (h1) {
               chapterTitle = h1[1].trim();
             } else if (hSub) {
+              if (chapterTitle === item.name.replace('.md', '')) {
+                chapterTitle = hSub[1].trim();
+              }
               if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
               currentSec = { heading: hSub[1].trim(), text: [] };
             } else if (trimmed && trimmed !== '---' && trimmed !== '***') {
