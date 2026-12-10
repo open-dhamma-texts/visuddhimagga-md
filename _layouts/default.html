@@ -134,7 +134,7 @@
       .then(res => res.json())
       .then(data => {
         searchIndex = data
-          .filter(item => item.name !== 'index.md' && item.name !== 'README.md' && item.url !== '/' && !item.url.endsWith('/'))
+          .filter(item => item.name !== 'index.md' && item.name !== 'README.md' && item.url !== '/' && !item.url.endsWith('/') && !item.url.endsWith('index.html'))
           .map(item => {
             const lines = item.content.split('\n');
             let chapterTitle = item.name.replace('.md', '');
@@ -223,7 +223,7 @@
           const showSubHeading = s.heading && s.heading !== m.chapterTitle;
           return `
             <div class="search-sub-item">
-              ${s.heading ? `<a href="${jumpUrl}" class="search-sub-title">↳ ${highlight(s.heading, q)}</a>` : ''}
+              ${showSubHeading ? `<a href="${jumpUrl}" class="search-sub-title">↳ ${highlight(s.heading, q)}</a>` : ''}
               <div class="search-excerpt">${highlight(s.snippet, q)}</div>
             </div>
           `;
