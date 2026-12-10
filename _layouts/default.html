@@ -4,9 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ page.title | default: site.title }}</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
   <style>
     html { scroll-behavior: smooth; }
@@ -92,6 +89,11 @@
     </main>
   </div>
   <script>
+    const fontLink = document.createElement('link');
+    fontLink.rel = 'stylesheet';
+    fontLink.href = ['https://fonts', 'https://googleapis.com'].join('.');
+    document.head.appendChild(fontLink);
+
     const themeBtn = document.getElementById('theme-btn');
     if (localStorage.getItem('theme') === 'dark') {
       document.body.classList.add('dark-mode');
@@ -104,16 +106,17 @@
       themeBtn.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
     });
 
+    function toSlug(text) {
+      return text.trim().replace(/[().,:;'"?!“”‘’]/g, '').replace(/\s+/g, '-');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       const rawHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
       if (rawHash) {
-        // แปลงข้อความให้รองรับทั้งแบบมีขีดกลาง (-) และช่องว่าง
-        const normalizedTarget = rawHash.replace(/-/g, ' ').trim();
+        const targetSlug = toSlug(rawHash);
         const headings = document.querySelectorAll('main h1, main h2, main h3, main h4');
         for (const h of headings) {
-          const hText = h.textContent.trim();
-          const hNormalized = hText.replace(/[^\u0E00-\u0E7Fa-zA-Z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
-          if (h.id === rawHash || hText === rawHash || hNormalized === normalizedTarget) {
+          if (h.id === rawHash || h.id === targetSlug || toSlug(h.textContent) === targetSlug) {
             h.scrollIntoView({ behavior: 'smooth', block: 'center' });
             h.classList.add('jump-highlight');
             break;
@@ -127,7 +130,7 @@
     const searchStatus = document.getElementById('search-status');
     const searchResults = document.getElementById('search-results');
 
-       fetch("{{ '/search.json' | relative_url }}")
+    fetch("{{ '/search.json' | relative_url }}")
       .then(res => res.json())
       .then(data => {
         searchIndex = data
@@ -138,31 +141,31 @@
             const sections = [];
             let currentSec = { heading: '', text: [] };
 
-          lines.forEach(line => {
-            const trimmed = line.trim();
-            if (/^\[\^[^\]]+\]:/.test(trimmed)) return;
+            lines.forEach(line => {
+              const trimmed = line.trim();
+              if (/^\[\^[^\]]+\]:/.test(trimmed)) return;
 
-            const h1 = trimmed.match(/^#\s+(.+)/);
-            const hSub = trimmed.match(/^#{2,4}\s+(.+)/);
-                        if (h1) {
-              chapterTitle = h1[1].trim();
-            } else if (hSub) {
-              if (chapterTitle === item.name.replace('.md', '')) {
-                chapterTitle = hSub[1].trim();
+              const h1 = trimmed.match(/^#\s+(.+)/);
+              const hSub = trimmed.match(/^#{2,4}\s+(.+)/);
+              if (h1) {
+                chapterTitle = h1[1].trim();
+              } else if (hSub) {
+                if (chapterTitle === item.name.replace('.md', '')) {
+                  chapterTitle = hSub[1].trim();
+                }
+                if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
+                currentSec = { heading: hSub[1].trim(), text: [] };
+              } else if (trimmed && trimmed !== '---' && trimmed !== '***') {
+                const cleanText = trimmed
+                  .replace(/\[\^[^\]]+\]/g, '')
+                  .replace(/[*_`>]/g, '')
+                  .trim();
+                if (cleanText) currentSec.text.push(cleanText);
               }
-              if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
-              currentSec = { heading: hSub[1].trim(), text: [] };
-            } else if (trimmed && trimmed !== '---' && trimmed !== '***') {
-              const cleanText = trimmed
-                .replace(/\[\^[^\]]+\]/g, '')
-                .replace(/[*_`>]/g, '')
-                .trim();
-              if (cleanText) currentSec.text.push(cleanText);
-            }
+            });
+            if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
+            return { url: item.url, chapterTitle, sections };
           });
-          if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
-          return { url: item.url, chapterTitle, sections };
-        });
       });
 
     function highlight(text, query) {
@@ -215,7 +218,7 @@
         const div = document.createElement('div');
         div.className = 'search-result-item';
         let subHtml = m.subs.map(s => {
-          const jumpUrl = s.heading ? `${m.url}#${encodeURIComponent(s.heading)}` : m.url;
+          const jumpUrl = s.heading ? `${m.url}#${encodeURIComponent(toSlug(s.heading))}` : m.url;
           return `
             <div class="search-sub-item">
               ${s.heading ? `<a href="${jumpUrl}" class="search-sub-title">↳ ${highlight(s.heading, q)}</a>` : ''}
