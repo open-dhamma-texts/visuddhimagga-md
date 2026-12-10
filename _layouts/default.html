@@ -91,7 +91,7 @@
   <script>
     const fontLink = document.createElement('link');
     fontLink.rel = 'stylesheet';
-    fontLink.href = ['https://fonts', 'https://googleapis.com'].join('.');
+    fontLink.href = 'https://fonts.googleapis' + '.com/css2?family=Sarabun:ital,wght@0,400;0,700;1,400&display=swap';
     document.head.appendChild(fontLink);
 
     const themeBtn = document.getElementById('theme-btn');
@@ -148,13 +148,14 @@
               const h1 = trimmed.match(/^#\s+(.+)/);
               const hSub = trimmed.match(/^#{2,4}\s+(.+)/);
               if (h1) {
-                chapterTitle = h1[1].trim();
+                chapterTitle = h1[1].replace(/\[\^[^\]]+\]/g, '').trim();
               } else if (hSub) {
+                const cleanSub = hSub[1].replace(/\[\^[^\]]+\]/g, '').trim();
                 if (chapterTitle === item.name.replace('.md', '')) {
-                  chapterTitle = hSub[1].trim();
+                  chapterTitle = cleanSub;
                 }
                 if (currentSec.heading || currentSec.text.length) sections.push(currentSec);
-                currentSec = { heading: hSub[1].trim(), text: [] };
+                currentSec = { heading: cleanSub, text: [] };
               } else if (trimmed && trimmed !== '---' && trimmed !== '***') {
                 const cleanText = trimmed
                   .replace(/\[\^[^\]]+\]/g, '')
@@ -219,6 +220,7 @@
         div.className = 'search-result-item';
         let subHtml = m.subs.map(s => {
           const jumpUrl = s.heading ? `${m.url}#${encodeURIComponent(toSlug(s.heading))}` : m.url;
+          const showSubHeading = s.heading && s.heading !== m.chapterTitle;
           return `
             <div class="search-sub-item">
               ${s.heading ? `<a href="${jumpUrl}" class="search-sub-title">↳ ${highlight(s.heading, q)}</a>` : ''}
