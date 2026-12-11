@@ -79,6 +79,25 @@ body a {
   font-weight: 600;
 }
 
+/* ปรับสีตาราง (Table) โหมดสว่าง */
+.markdown-body table tr {
+  background-color: #e8e4d8 !important;
+  border-top-color: #b5ae9c !important;
+}
+
+.markdown-body table tr:nth-child(2n) {
+  background-color: #d4cebe !important;
+}
+
+.markdown-body table th,
+.markdown-body table td {
+  border-color: #b5ae9c !important;
+}
+
+.markdown-body table th {
+  background-color: #cfc9b8 !important;
+}
+
 /* --- ตั้งค่า Dark Mode (#1c1b18) --- */
 body.dark-mode, body.dark-mode .markdown-body {
   background-color: #1c1b18;
@@ -117,5 +136,24 @@ body.dark-mode, body.dark-mode .markdown-body {
     border-color: #3d3932;
     background-color: #262420;
     color: #e2dac9;
+  }
+
+  /* ปรับสีตาราง (Table) โหมดมืด */
+  table tr {
+    background-color: #262420 !important;
+    border-top-color: #3d3932 !important;
+  }
+
+  table tr:nth-child(2n) {
+    background-color: #1f1d1a !important;
+  }
+
+  table th,
+  table td {
+    border-color: #3d3932 !important;
+  }
+
+  table th {
+    background-color: #33302b !important;
   }
 }
