@@ -2,7 +2,7 @@
 layout: null
 ---
 [
-  {% assign valid_pages = site.pages | where_exp: "p", "p.url contains '.html'" %}
+  {% assign valid_pages = site.pages | where_exp: "item", "item.url contains '.html'" %}
   {% for p in valid_pages %}
     {
       "url": {{ p.url | relative_url | jsonify }},
